@@ -107,7 +107,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero {
   position: relative; overflow: hidden;
   background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 45%, var(--blue) 100%);
-  padding: 64px 0 88px;
+  padding: 64px 0 0;
 }
 .hero-bg-grid {
   position: absolute; inset: 0; opacity: 0.12; pointer-events: none;
@@ -298,6 +298,7 @@ ul { margin: 0; padding: 0; list-style: none; }
    Responsive
    =========================================================== */
 @media (max-width: 980px) {
+  .hero { padding-bottom: 40px; }
   .hero-inner { grid-template-columns: 1fr; }
   .hero-media { order: -1; min-height: 360px; height: auto; }
   .hero-photo { height: 360px; }
