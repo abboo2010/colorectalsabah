@@ -676,11 +676,7 @@ def booking_body():
 
 <section class="section booking-contact-section">
   <div class="container">
-    <div class="contact-card booking-quick-contact">
-      <div class="booking-quick-contact-col">
-        <h3>Prefer to call?</h3>
-        <p><a href="tel:{CONTACT['phone_1_href']}">{CONTACT['phone_1']}</a> &middot; <a href="{CONTACT['whatsapp_href']}" target="_blank" rel="noopener">{CONTACT['whatsapp_display']}</a></p>
-      </div>
+    <div class="contact-card booking-quick-contact booking-quick-contact-single">
       <div class="booking-quick-contact-col">
         <h3>Clinic Hours</h3>
         <ul class="hours-list hours-list-light">

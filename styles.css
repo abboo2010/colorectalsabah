@@ -298,6 +298,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .booking-quick-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 780px; margin: 0 auto; }
 .booking-quick-contact-col h3:first-child { margin-top: 0; }
+.booking-quick-contact-single { grid-template-columns: 1fr; max-width: 420px; text-align: center; }
+.booking-quick-contact-single .hours-list li { text-align: left; }
 
 /* ===========================================================
    Responsive
