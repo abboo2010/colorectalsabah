@@ -271,28 +271,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact-map { display: flex; flex-direction: column; gap: 20px; }
 .contact-map iframe { width: 100%; height: 320px; border: 0; border-radius: var(--radius); }
 
-/* booking form */
-.booking-form { display: flex; flex-direction: column; gap: 18px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.booking-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-.booking-form label.full { width: 100%; }
-.booking-form input, .booking-form textarea {
-  border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-family: inherit;
-  font-size: 0.95rem; color: var(--ink); background: #fff;
+/* booking page — option cards, steps, quick contact */
+.booking-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.booking-option-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 40px 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
-.booking-form input:focus, .booking-form textarea:focus { outline: none; border-color: var(--cyan); }
-.hidden-field { position: absolute; left: -9999px; }
-.form-note { font-size: 0.82rem; color: var(--slate-light); margin: 0; }
-.or-divider { text-align: center; color: var(--slate-light); margin: 28px 0; position: relative; }
-.or-divider::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border); }
-.or-divider span { background: #fff; padding: 0 14px; position: relative; font-size: 0.85rem; }
-.booking-alt { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.booking-option-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+.booking-option-icon { width: 56px; height: 56px; margin-bottom: 14px; }
+.booking-option-icon svg { width: 100%; height: 100%; }
+.booking-option-card h3 { margin-bottom: 8px; }
+.booking-option-card p { font-size: 0.95rem; margin-bottom: 22px; }
+.booking-option-card .btn { margin-top: auto; }
 
-.form-modal { position: fixed; inset: 0; background: rgba(10,20,35,0.6); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.form-modal[hidden] { display: none; }
-.form-modal-card { background: #fff; border-radius: var(--radius); padding: 40px 32px; max-width: 380px; width: 100%; text-align: center; position: relative; }
-.form-modal-logo { width: 48px; height: 48px; margin: 0 auto 16px; }
-.form-modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--slate); }
+.booking-steps-section { background: var(--surface); }
+.booking-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.booking-step { position: relative; padding-top: 8px; }
+.booking-step-num {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-2), var(--cyan)); color: #fff; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 0.95rem; margin-bottom: 14px;
+}
+.booking-step h3 { margin-bottom: 6px; }
+.booking-step p { font-size: 0.92rem; margin-bottom: 0; }
+
+.booking-quick-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 780px; margin: 0 auto; }
+.booking-quick-contact-col h3:first-child { margin-top: 0; }
 
 /* ===========================================================
    Responsive
@@ -327,6 +332,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .conditions-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
   .timeline-highlight { margin-left: 0; }
+  .booking-options { grid-template-columns: 1fr; }
+  .booking-steps { grid-template-columns: 1fr; }
+  .booking-quick-contact { grid-template-columns: 1fr; gap: 20px; }
 }
