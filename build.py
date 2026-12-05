@@ -125,7 +125,6 @@ def page(title, description, body, active, depth=0, extra_head=""):
         <li>{"<br>".join(CONTACT['address_lines'])}</li>
         <li><a href="tel:{CONTACT['phone_1_href']}">{CONTACT['phone_1']}</a></li>
         <li><a href="{CONTACT['whatsapp_href']}" target="_blank" rel="noopener">WhatsApp: {CONTACT['whatsapp_display']}</a></li>
-        <li><a href="mailto:{CONTACT['email']}">{CONTACT['email']}</a></li>
       </ul>
     </div>
     <div class="footer-col">
