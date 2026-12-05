@@ -593,47 +593,103 @@ def contact_body():
 
 
 def booking_body():
+    hours_html = "".join(f"<li><span>{d}</span><span>{h}</span></li>" for d, h in CONTACT['hours'])
     return f"""
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow"><span class="dot"></span>Book a Consultation</span>
     <h1>Request an Appointment</h1>
-    <p class="page-hero-sub">Send your details and we'll confirm your appointment by phone or WhatsApp. For urgent matters, please call or WhatsApp us directly.</p>
+    <p class="page-hero-sub">Choose whichever is easiest for you &mdash; message us directly on WhatsApp, or book straight into the clinic schedule through Gleneagles' own portal. For urgent matters, please call or WhatsApp us directly.</p>
   </div>
 </section>
+
 <section class="section">
-  <div class="container narrow">
-    <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="booking-form" class="booking-form">
-      <input type="hidden" name="form-name" value="booking">
-      <p class="hidden-field"><label>Don't fill this out: <input name="bot-field"></label></p>
-      <div class="form-row">
-        <label>Full Name<input type="text" name="name" required></label>
-        <label>Phone Number<input type="tel" name="phone" required></label>
+  <div class="container">
+    <div class="booking-options">
+      <div class="booking-option-card">
+        <div class="booking-option-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="gradW" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#163C75"/>
+                <stop offset="1" stop-color="#25AAE1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#gradW)" opacity="0.12"/>
+            <path fill="url(#gradW)" d="M24 8c-9.4 0-17 7.6-17 17 0 3 .8 5.9 2.3 8.4L7 41l7.9-2.1c2.4 1.3 5.1 2 7.9 2h.1c9.4 0 17-7.6 17-17S33.3 8 24 8zm0 31.1h-.1c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A13.8 13.8 0 0 1 10.9 25C10.9 17 17.3 10.7 24 10.7S37.1 17 37.1 25 30.7 39.1 24 39.1zm7.6-9.9c-.4-.2-2.5-1.2-2.9-1.4-.4-.1-.6-.2-.9.2s-1 1.4-1.3 1.6c-.2.2-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.3-2.9-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.8 1.6 4c.2.3 2.8 4.3 6.8 6 1 .4 1.7.6 2.3.8.9.3 1.8.2 2.4.1.7-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2-.1-.2-.4-.3-.8-.5z"/>
+          </svg>
+        </div>
+        <h3>Chat on WhatsApp</h3>
+        <p>Message our team directly with your concern and a few preferred dates &mdash; the fastest way to reach us, especially for quick questions or urgent scheduling.</p>
+        <a href="{CONTACT['whatsapp_href']}" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
-      <div class="form-row">
-        <label>Email<input type="email" name="email" required></label>
-        <label>Preferred Date<input type="date" name="preferred_date"></label>
+      <div class="booking-option-card">
+        <div class="booking-option-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="gradG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#163C75"/>
+                <stop offset="1" stop-color="#25AAE1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#gradG)" opacity="0.12"/>
+            <rect x="10" y="12" width="28" height="26" rx="2.5" fill="none" stroke="url(#gradG)" stroke-width="2.4"/>
+            <line x1="10" y1="19" x2="38" y2="19" stroke="url(#gradG)" stroke-width="2.4"/>
+            <line x1="16" y1="8" x2="16" y2="15" stroke="url(#gradG)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="32" y1="8" x2="32" y2="15" stroke="url(#gradG)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 24v9M19.5 28.5h9" stroke="url(#gradG)" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Book via Gleneagles Portal</h3>
+        <p>Pick a date and time straight into Dr. Ratha's clinic schedule at Gleneagles Hospital Kota Kinabalu through their official online appointment system.</p>
+        <a href="{CONTACT['gleneagles_booking']}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Book via Gleneagles Portal</a>
       </div>
-      <label class="full">Reason for Visit<textarea name="message" rows="4" placeholder="Briefly describe your concern or reason for consultation"></textarea></label>
-      <p class="form-note">This is a request; our team will contact you to confirm your appointment slot.</p>
-      <button type="submit" class="btn btn-primary btn-lg">Send Request</button>
-    </form>
-    <div class="or-divider"><span>or</span></div>
-    <div class="booking-alt">
-      <a href="{CONTACT['whatsapp_href']}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <a href="{CONTACT['gleneagles_booking']}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Book via Gleneagles Portal</a>
     </div>
   </div>
 </section>
-<div class="form-modal" id="form-modal" hidden>
-  <div class="form-modal-card">
-    <button class="form-modal-close" id="form-modal-close" aria-label="Close">&times;</button>
-    <img src="images/logo.png" alt="" class="form-modal-logo">
-    <h3 id="form-modal-title">Request Sent</h3>
-    <p id="form-modal-message">Thank you &mdash; our team will contact you shortly to confirm your appointment.</p>
-    <button class="btn btn-primary" id="form-modal-ok">Close</button>
+
+<section class="section booking-steps-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow eyebrow-dark"><span class="dot"></span>What Happens Next</span>
+      <h2>Simple, three-step scheduling</h2>
+    </div>
+    <div class="booking-steps">
+      <div class="booking-step">
+        <span class="booking-step-num">1</span>
+        <h3>Reach out</h3>
+        <p>Message us on WhatsApp or pick a slot on the Gleneagles portal &mdash; whichever is easier for you.</p>
+      </div>
+      <div class="booking-step">
+        <span class="booking-step-num">2</span>
+        <h3>Share a few details</h3>
+        <p>Let us know your concern and preferred dates so we can match you with the right appointment type.</p>
+      </div>
+      <div class="booking-step">
+        <span class="booking-step-num">3</span>
+        <h3>Get confirmed</h3>
+        <p>Our team confirms your appointment time at Gleneagles Hospital Kota Kinabalu by WhatsApp or phone.</p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="section booking-contact-section">
+  <div class="container">
+    <div class="contact-card booking-quick-contact">
+      <div class="booking-quick-contact-col">
+        <h3>Prefer to call?</h3>
+        <p><a href="tel:{CONTACT['phone_1_href']}">{CONTACT['phone_1']}</a> &middot; <a href="{CONTACT['whatsapp_href']}" target="_blank" rel="noopener">{CONTACT['whatsapp_display']}</a></p>
+      </div>
+      <div class="booking-quick-contact-col">
+        <h3>Clinic Hours</h3>
+        <ul class="hours-list hours-list-light">
+          {hours_html}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 """
 
 
